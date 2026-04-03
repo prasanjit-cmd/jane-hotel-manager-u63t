@@ -1,0 +1,125 @@
+{
+  "name": "Jane Hotel Manager",
+  "description": "Jane Hotel Manager is designed as a Booking.com hotel-operations control plane with strict separation between ingestion, normalization, anomaly detection, memory, and presentation. The architecture prioritizes reservation timeliness and auditability by using OTA reservation retrieval plus explicit acknowledgement, while ARI data is normalized into daily operational facts that support sellability, pricing, and restriction visibility over a forward horizon. The plan uses granular Booking.com-focused skills, a SQLite operational store, vector collections for incident/context memory, custom Mission Control APIs, and a dashboard centered on bookings, ARI health, alerts, sync health, and per-property drill-downs. The agent remains operationally conservative: it reads and analyzes Booking.com state, acknowledges reservations only after successful persistence, and does not autonomously change live rates or availability in v1.",
+  "skills": [
+    "booking-auth-refresh",
+    "booking-reservations-sync",
+    "booking-ota-ack",
+    "booking-ari-sync",
+    "hotel-data-normalizer",
+    "occupancy-outlook-builder",
+    "anomaly-detector",
+    "incident-memory-writer",
+    "dashboard-api-server",
+    "hotel-alert-dispatch"
+  ],
+  "triggers": [],
+  "channels": [],
+  "runtimeInputs": [
+    {
+      "key": "BOOKING_MACHINE_ACCOUNT_USERNAME",
+      "required": true,
+      "label": "Booking Machine Account Username"
+    },
+    {
+      "key": "BOOKING_MACHINE_ACCOUNT_PASSWORD",
+      "required": true,
+      "label": "Booking Machine Account Password"
+    },
+    {
+      "key": "BOOKING_CONNECTIVITY_AUTH_URL",
+      "required": true,
+      "label": "Booking Auth URL"
+    },
+    {
+      "key": "BOOKING_REQUEST_TIMEOUT_MS",
+      "required": true,
+      "label": "Booking Request Timeout"
+    },
+    {
+      "key": "BOOKING_MAX_RETRIES",
+      "required": true,
+      "label": "Booking Max Retries"
+    },
+    {
+      "key": "LOG_LEVEL",
+      "required": true,
+      "label": "Log Level"
+    },
+    {
+      "key": "ENVIRONMENT",
+      "required": true,
+      "label": "Environment"
+    },
+    {
+      "key": "BOOKING_CONNECTIVITY_SECURE_BASE_URL",
+      "required": true,
+      "label": "Booking Secure Base URL"
+    },
+    {
+      "key": "BOOKING_RATE_LIMIT_PER_MINUTE",
+      "required": true,
+      "label": "Client Rate Limit Per Minute"
+    },
+    {
+      "key": "PROPERTY_SCOPE_ALLOWLIST",
+      "required": true,
+      "label": "Property Scope Allowlist"
+    },
+    {
+      "key": "BOOKING_PROVIDER_ID",
+      "required": true,
+      "label": "Booking Provider Identifier"
+    },
+    {
+      "key": "BOOKING_CONNECTIVITY_BASE_URL",
+      "required": true,
+      "label": "Booking Connectivity Base URL"
+    },
+    {
+      "key": "BOOKING_ARI_POLL_INTERVAL_SECONDS",
+      "required": true,
+      "label": "ARI Poll Interval"
+    },
+    {
+      "key": "BOOKING_PRICING_TYPE_DEFAULT",
+      "required": true,
+      "label": "Default Booking Pricing Type"
+    },
+    {
+      "key": "DATABASE_URL",
+      "required": true,
+      "label": "SQLite Database Path"
+    },
+    {
+      "key": "ALERT_SEVERITY_THRESHOLD",
+      "required": true,
+      "label": "Alert Severity Threshold"
+    },
+    {
+      "key": "ALERT_DEFAULT_CHANNEL",
+      "required": true,
+      "label": "Default Alert Channel"
+    },
+    {
+      "key": "VECTOR_DB_URL",
+      "required": true,
+      "label": "Vector Database URL"
+    },
+    {
+      "key": "VECTOR_DB_API_KEY",
+      "required": true,
+      "label": "Vector Database API Key"
+    },
+    {
+      "key": "EMBEDDING_MODEL",
+      "required": true,
+      "label": "Embedding Model"
+    },
+    {
+      "key": "AGENT_BASE_URL",
+      "required": true,
+      "label": "Agent Base URL"
+    }
+  ]
+}
